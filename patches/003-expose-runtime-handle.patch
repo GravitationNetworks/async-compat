@@ -1,0 +1,13 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index a102b0899f5613e0609565db061eed3d1d5bc1cf..e9f40f286f382e6600a46e98a9ba0a9b5401acfa 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -453,7 +453,7 @@ impl<T: futures_io::AsyncSeek> tokio::io::AsyncSeek for Compat<T> {
+     }
+ }
+ 
+-fn get_runtime_handle() -> tokio::runtime::Handle {
++pub fn get_runtime_handle() -> tokio::runtime::Handle {
+     tokio::runtime::Handle::try_current().unwrap_or_else(|_| {
+         OVERRIDE_RUNTIME
+             .get()
